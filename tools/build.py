@@ -53,7 +53,7 @@ def head(file, title, desc):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css?v={VERSION}">
-  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Blue Flower Expeditions","url":"{BASE_URL}","logo":"{BASE_URL}assets/img/seal.svg","description":"Small, private expeditions to the healthiest, most remote reefs, run ethically and filmed with care.","founder":{{"@type":"Person","name":"Mitch Platt"}}}}</script>
+  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Blue Flower Expeditions","url":"{BASE_URL}","logo":"{BASE_URL}assets/img/seal.svg","description":"Small, private expeditions to healthy, remote reefs, run ethically and filmed with care.","founder":{{"@type":"Person","name":"Mitch Platt"}}}}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -82,7 +82,7 @@ def foot():
       <div class="foot-grid">
         <div class="foot-brand">
           <img src="assets/img/seal.svg" alt="Blue Flower Expeditions seal" width="128" height="128">
-          <p>Small, private expeditions to the healthiest, most remote reefs, run ethically and filmed with care.</p>
+          <p>Small, private expeditions to healthy, remote reefs, run ethically and filmed with care.</p>
         </div>
         <div>
           <h4>Travel</h4>
@@ -152,7 +152,7 @@ def trip_list_band(heading="Be first to hear about the first trips.", body="The 
 PAGES = {}
 
 # ------------------------------------------------------------------ HOME
-PAGES["index.html"] = ("Home", "Small, private expeditions to the healthiest, most remote reefs, run ethically and filmed with care.", f"""
+PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote reefs, run ethically and filmed with care.", f"""
     <section class="hero">
       <div class="wrap split">
         <div class="reveal">
