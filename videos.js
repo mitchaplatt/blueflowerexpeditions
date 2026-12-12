@@ -17,6 +17,7 @@ const SITE = {
   instagram: "https://instagram.com/mitchaplatt",
   instagramLabel: "@mitchaplatt",
   youtube: "",
+  community: "",   // Skool link, once the course community is open
 };
 
 const VIDEOS = [
