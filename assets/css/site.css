@@ -255,7 +255,8 @@ p + p { margin-top: 1em; }
 .page-hero h1 { font-size: clamp(40px, 6.2vw, 84px); max-width: 980px; margin-top: 18px; }
 .page-hero .lede { margin-top: 24px; }
 .page-hero .fan { position: absolute; right: -30px; bottom: 0; width: min(560px, 52vw); opacity: .16; pointer-events: none; z-index: -1; }
-.page-hero .fan.lettuce { width: min(440px, 44vw); right: -90px; bottom: -120px; opacity: .14; }
+.page-hero .fan.lettuce { width: min(340px, 28vw); right: max(24px, calc((100vw - 1200px) / 2)); top: 50%; bottom: auto; transform: translateY(-50%); opacity: 1; z-index: 0; }
+@media (max-width: 900px) { .page-hero .fan.lettuce { display: none; } }
 
 /* sources */
 .sources { font-size: 14px; color: var(--ink-mute); } .sources li { margin-top: 6px; } .sources a { color: var(--ink-soft); }
@@ -310,10 +311,11 @@ p + p { margin-top: 1em; }
   background: var(--tex-color, var(--ink)); opacity: var(--tex-opacity, .07);
   -webkit-mask: url("../img/lettuce-texture.png") 0 0 / 720px repeat; mask: url("../img/lettuce-texture.png") 0 0 / 720px repeat;
 }
-.callout { --tex-color: var(--blue); --tex-opacity: .16; }
-.section.dark { --tex-color: var(--blue); --tex-opacity: .09; }
-.section.paper-2 { --tex-opacity: .06; }
-.site-foot { --tex-color: var(--blue); --tex-opacity: .07; }
+.callout { --tex-color: var(--blue); --tex-opacity: .12; }
+.section.dark { --tex-color: var(--blue); --tex-opacity: .07; }
+.section.paper-2 { --tex-opacity: .05; }
+.site-foot { --tex-color: var(--blue); --tex-opacity: .06; }
 .band-art { justify-self: center; width: min(420px, 100%); }
-.band-art img { width: 100%; height: auto; opacity: .55; }
+.band-art img { width: 100%; height: auto; opacity: .9; }
 @media (max-width: 900px) { .band-art { display: none; } }
+@media (min-width: 901px) { .page-hero:has(.fan.lettuce) h1, .page-hero:has(.fan.lettuce) .lede { max-width: min(660px, 56vw); } }
