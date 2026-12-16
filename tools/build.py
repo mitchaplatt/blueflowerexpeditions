@@ -60,7 +60,7 @@ def head(file, title, desc):
   <header class="site-head">
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="Blue Flower Expeditions, home">
-        <img src="assets/img/flower.png" alt="" width="36" height="36">
+        <img src="assets/img/flower.webp" alt="" width="36" height="36">
         <span class="brand-word"><b>Blue Flower</b><span>EXPEDITIONS</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -80,7 +80,7 @@ def foot():
     <div class="wrap">
       <div class="foot-grid">
         <div class="foot-brand">
-          <img src="assets/img/seal.png" alt="Blue Flower Expeditions seal" width="128" height="128">
+          <img src="assets/img/seal.webp" alt="Blue Flower Expeditions seal" width="128" height="128">
           <p>Small, private expeditions to healthy, remote reefs, run ethically and filmed with care.</p>
         </div>
         <div>
@@ -161,10 +161,10 @@ PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote re
             <a class="btn solid" href="#trip-list" data-mail="Add me to the trip list">Join the trip list <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn" href="expeditions.html">How the trips work</a>
           </div>
-          <p class="hero-note"><img src="assets/img/flower.png" alt="" width="22" height="22">First expeditions are being planned now.</p>
+          <p class="hero-note"><img src="assets/img/flower.webp" alt="" width="22" height="22">First expeditions are being planned now.</p>
         </div>
         <div class="hero-seal reveal">
-          <img src="assets/img/seal.png" alt="Blue Flower Expeditions seal: a hand-inked blue flower inside a ring" width="420" height="420">
+          <img src="assets/img/seal.webp" alt="Blue Flower Expeditions seal: a hand-inked blue flower inside a ring" width="420" height="420">
         </div>
       </div>
     </section>
@@ -193,7 +193,7 @@ PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote re
           <p class="mt-m"><a class="text-link" href="story.html">Read the whole story</a></p>
         </div>
         <div class="reveal" style="max-width:420px;justify-self:center">
-          <img class="figure-inked" src="assets/img/flower.png" alt="Hand-inked drawing of a baby blue eyes flower" width="420" height="420">
+          <img class="figure-inked" src="assets/img/flower.webp" alt="Hand-inked drawing of a baby blue eyes flower" width="420" height="420">
         </div>
       </div>
     </section>
@@ -209,7 +209,7 @@ PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote re
         </div>
         <div class="cols-3">
           <div class="pillar reveal"><img class="icon" src="assets/img/lettuce-icon.png" alt="" aria-hidden="true"><h3>Pristine reefs</h3><p>We choose remote, healthy reef systems, often well off the usual dive circuit, and time each trip to the best season for the water.</p></div>
-          <div class="pillar reveal"><img class="icon" src="assets/img/flower.png" alt="" aria-hidden="true"><h3>Small and private</h3><p>Small groups, planned around the people on the trip. More time in the water, less time waiting on crowded boats.</p></div>
+          <div class="pillar reveal"><img class="icon" src="assets/img/flower.webp" alt="" aria-hidden="true"><h3>Small and private</h3><p>Small groups, planned around the people on the trip. More time in the water, less time waiting on crowded boats.</p></div>
           <div class="pillar reveal"><img class="icon" src="assets/img/ripple.png" alt="" aria-hidden="true"><h3>Ethical by design</h3><p>Conservation-minded local operators, a reef briefing for every guest, and no public locations for fragile sites.</p></div>
         </div>
         <p class="mt-l"><a class="btn" href="expeditions.html">How a trip comes together <span class="arrow" aria-hidden="true">→</span></a></p>
@@ -511,7 +511,7 @@ PAGES["story.html"] = ("The Blue Flower", "Why Blue Flower Expeditions is named 
           </ul>
         </article>
         <aside style="position:sticky;top:110px;display:flex;flex-direction:column;gap:28px;align-items:center">
-          <img src="assets/img/flower.png" alt="Hand-inked baby blue eyes flower" width="360" height="360" style="width:min(360px,100%)">
+          <img src="assets/img/flower.webp" alt="Hand-inked baby blue eyes flower" width="360" height="360" style="width:min(360px,100%)">
           <p class="small-caps muted center">Nemophila menziesii · baby blue eyes</p>
           <img src="assets/img/acropora.png" alt="" aria-hidden="true" style="width:200px;opacity:.5">
         </aside>
@@ -577,7 +577,7 @@ PAGES["about.html"] = ("About", "Mitch Platt, underwater filmmaker and founder o
           <h1>I'm Mitch Platt.</h1>
           <p class="lede">Underwater filmmaker and the founder of Blue Flower Expeditions.</p>
         </div>
-        <div style="justify-self:center;width:min(300px,80%)"><img src="assets/img/seal.png" alt="Blue Flower Expeditions seal" width="300" height="300"></div>
+        <div style="justify-self:center;width:min(300px,80%)"><img src="assets/img/seal.webp" alt="Blue Flower Expeditions seal" width="300" height="300"></div>
       </div>
     </section>
     <div class="divider" aria-hidden="true"></div>
@@ -600,7 +600,7 @@ PAGES["about.html"] = ("About", "Mitch Platt, underwater filmmaker and founder o
     </section>
     <section class="section paper-2">
       <div class="wrap contact-card">
-        <img class="seal-sm" src="assets/img/flower.png" alt="" aria-hidden="true">
+        <img class="seal-sm" src="assets/img/flower.webp" alt="" aria-hidden="true">
         <span class="eyebrow">Get in touch</span>
         <h2 class="mt-s">Trips, partnerships or film work.</h2>
         <p class="lede" style="margin:18px auto 28px">One inbox, and I read every email.</p>
@@ -642,7 +642,7 @@ PAGES["faq.html"] = ("FAQ", "Questions about Blue Flower Expeditions trips, grou
           {q("When does the GoPro course open?", "It's in development. <a href='#' data-mail='GoPro course waitlist'>Join the waitlist</a> to hear first. " + ph("launch timing"))}
         </div>
         <aside class="card" style="position:sticky;top:110px">
-          <img src="assets/img/flower.png" alt="" aria-hidden="true" style="width:64px;margin-bottom:16px">
+          <img src="assets/img/flower.webp" alt="" aria-hidden="true" style="width:64px;margin-bottom:16px">
           <h3>Still wondering?</h3>
           <p>Email the question. You'll get an answer from Mitch, not a form letter.</p>
           <p class="mt-m"><a class="btn solid" href="#" data-mail="A question">Ask a question</a></p>
