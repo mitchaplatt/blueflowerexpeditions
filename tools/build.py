@@ -166,7 +166,6 @@ PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote re
           <p class="hero-note"><img src="assets/img/flower.svg" alt="" width="22" height="22">First expeditions are being planned now.</p>
         </div>
         <div class="hero-seal reveal">
-          <img class="fan" src="assets/img/seafan-a.svg" alt="" aria-hidden="true">
           <img src="assets/img/seal.svg" alt="Blue Flower Expeditions seal: a hand-inked blue flower inside a ring" width="420" height="420">
         </div>
       </div>

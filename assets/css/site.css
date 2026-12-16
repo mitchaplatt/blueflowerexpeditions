@@ -141,7 +141,6 @@ p + p { margin-top: 1em; }
 .hero .tagline { margin-top: 26px; }
 .hero-seal { position: relative; justify-self: center; width: min(420px, 100%); }
 .hero-seal img { width: 100%; height: auto; filter: drop-shadow(0 1px 0 rgba(11,42,68,.08)); }
-.hero-seal .fan { position: absolute; z-index: -1; width: 120%; left: -10%; bottom: -14%; opacity: .14; }
 .hero-note { margin-top: 28px; font-size: 14px; color: var(--ink-mute); display: flex; gap: 10px; align-items: center; }
 .hero-note img { width: 22px; height: 22px; }
 @media (max-width: 900px) { .hero .split { grid-template-columns: 1fr; } .hero-seal { width: min(300px, 80%); order: -1; } }
