@@ -8,7 +8,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_URL = "https://mitchaplatt.github.io/blueflowerexpeditions/"  # switch to https://blueflowerexpeditions.com/ once the domain is live
-VERSION = "20261217"
+VERSION = "20261217b"
 
 NAV = [
     ("expeditions.html", "Expeditions"),
@@ -60,13 +60,13 @@ def head(file, title, desc):
   <header class="site-head">
     <div class="wrap">
       <a class="brand" href="index.html" aria-label="Blue Flower Expeditions, home">
-        <img src="assets/img/flower.webp" alt="" width="36" height="36">
+        <img src="assets/img/flower-dark.webp" alt="" width="36" height="36">
         <span class="brand-word"><b>Blue Flower</b><span>EXPEDITIONS</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Main">
 {links}
-        <a class="btn" href="index.html#trip-list" data-mail="Add me to the trip list">Join the trip list</a>
+        <a class="btn" href="index.html#trip-list">Join the trip list</a>
       </nav>
     </div>
   </header>
@@ -132,7 +132,22 @@ def foot():
 """
 
 
-def trip_list_band(heading="Be first to hear about the first trips.", body="The first expeditions are being planned now. The list hears about dates, destinations and open spots before anyone else. No newsletter noise."):
+def trip_list_band(heading="Be first to hear about the first trips.", body="The first expeditions are being planned now. The list hears about dates, destinations and open spots before anyone else. No newsletter noise.", mail=None):
+    if mail:
+        subject, label = mail
+        return f"""
+    <section class="section tight">
+      <div class="wrap">
+        <div class="callout reveal">
+          <div>
+            <h3>{heading}</h3>
+            <p>{body}</p>
+          </div>
+          <a class="btn solid" href="#" data-mail="{subject}">{label} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+"""
     return f"""
     <section class="section tight" id="trip-list">
       <div class="wrap">
@@ -214,7 +229,7 @@ PAGES = {}
 
 # ------------------------------------------------------------------ HOME
 PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote reefs, run ethically and filmed with care.", f"""
-    <section class="hero">
+    <section class="hero dark">
       <div class="wrap split">
         <div class="reveal">
           <span class="eyebrow">Small-group reef expeditions</span>
@@ -224,15 +239,14 @@ PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote re
             <a class="btn solid" href="#trip-list">Join the trip list <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn" href="expeditions.html">How the trips work</a>
           </div>
-          <p class="hero-note"><img src="assets/img/flower.webp" alt="" width="22" height="22">First expeditions are being planned now.</p>
+          <p class="hero-note"><img src="assets/img/flower-dark.webp" alt="" width="22" height="22">First expeditions are being planned now.</p>
         </div>
         <div class="hero-seal reveal">
-          <img src="assets/img/seal.webp" alt="Blue Flower Expeditions seal: a hand-inked blue flower inside a ring" width="420" height="420">
+          <img src="assets/img/seal.webp" alt="Blue Flower Expeditions seal: a blue flower inside a ring" width="420" height="420">
         </div>
       </div>
     </section>
 
-    <div class="water-top" aria-hidden="true"></div>
     <section class="section dark" style="padding-top:clamp(40px,6vw,72px)">
       <div class="wrap">
         <div class="head">
@@ -256,7 +270,7 @@ PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote re
           <p class="mt-m"><a class="text-link" href="story.html">Read the whole story</a></p>
         </div>
         <div class="reveal" style="max-width:420px;justify-self:center">
-          <img class="figure-inked" src="assets/img/flower.webp" alt="Hand-inked drawing of a baby blue eyes flower" width="420" height="420">
+          <img class="figure-inked" src="assets/img/flower.webp" alt="Blue Flower Expeditions flower: a baby blue eyes blossom" width="420" height="420">
         </div>
       </div>
     </section>
@@ -304,7 +318,7 @@ PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote re
           <p class="lede mt-m">Group bookings from guests who choose your reef on purpose, wide-angle film of your sites and operation, or both.</p>
           <div class="ctas"><a class="btn" href="partners.html">How partnerships work</a></div>
         </div>
-        <div class="reveal band-art"><img src="assets/img/lettuce-blue.png" alt="" aria-hidden="true"></div>
+        <div class="reveal band-art"><img src="assets/img/lettuce-dark.webp" alt="" aria-hidden="true"></div>
       </div>
     </section>
 """ + trip_list_band())
@@ -514,7 +528,7 @@ PAGES["story.html"] = ("The Blue Flower", "Why Blue Flower Expeditions is named 
           </ul>
         </article>
         <aside style="position:sticky;top:110px;display:flex;flex-direction:column;gap:28px;align-items:center">
-          <img src="assets/img/flower.webp" alt="Hand-inked baby blue eyes flower" width="360" height="360" style="width:min(360px,100%)">
+          <img src="assets/img/flower.webp" alt="Blue Flower Expeditions flower: a baby blue eyes blossom" width="300" height="300" style="width:min(300px,100%)">
           <p class="small-caps muted center">Nemophila menziesii · baby blue eyes</p>
           <img src="assets/img/acropora.png" alt="" aria-hidden="true" style="width:200px;opacity:.5">
         </aside>
@@ -569,7 +583,7 @@ PAGES["partners.html"] = ("Partners", "Partnerships for dive resorts, liveaboard
         </ul>
       </div>
     </section>
-""" + trip_list_band("Run a reef worth protecting?", "Tell us about your operation. We read every email and reply to the ones that fit.").replace('data-mail="Add me to the trip list">Join the trip list', 'data-mail="Partnership">Start a conversation'))
+""" + trip_list_band("Run a reef worth protecting?", "Tell us about your operation. We read every email and reply to the ones that fit.", mail=("Partnership", "Start a conversation")))
 
 # ------------------------------------------------------------------ ABOUT
 PAGES["about.html"] = ("About", "Mitch Platt, underwater filmmaker and founder of Blue Flower Expeditions.", f"""
