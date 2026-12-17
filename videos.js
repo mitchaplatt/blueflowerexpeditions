@@ -17,7 +17,8 @@ const SITE = {
   instagram: "https://instagram.com/mitchaplatt",
   instagramLabel: "@mitchaplatt",
   youtube: "",
-  community: "",   // Skool link, once the course community is open
+  community: "",   // Skool group invite link. Until set, "Join the free group" buttons point to the email signup.
+  signupForm: "",  // Kit form ID (the number in the form's embed link). Until set, the email signup opens an email instead.
 };
 
 const VIDEOS = [

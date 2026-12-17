@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261212">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261217">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Blue Flower Expeditions","url":"https://mitchaplatt.github.io/blueflowerexpeditions/","logo":"https://mitchaplatt.github.io/blueflowerexpeditions/assets/img/seal.png","description":"Small, private expeditions to healthy, remote reefs, run ethically and filmed with care.","founder":{"@type":"Person","name":"Mitch Platt"}}</script>
 </head>
 <body>
@@ -34,7 +34,7 @@
       <nav class="nav" id="site-nav" aria-label="Main">
       <a href="expeditions.html" aria-current="page">Expeditions</a>
       <a href="film.html">Film</a>
-      <a href="course.html">GoPro Course</a>
+      <a href="gopro.html">GoPro Tips</a>
       <a href="story.html">The Blue Flower</a>
       <a href="partners.html">Partners</a>
       <a href="about.html">About</a>
@@ -50,7 +50,7 @@
         <span class="eyebrow">Expeditions</span>
         <h1>Small groups. Healthy reefs. Planned around the water.</h1>
         <p class="lede">Blue Flower designs custom group trips for people who want to see reefs at their best, and who care about leaving them that way.</p>
-        <div class="ctas"><a class="btn solid" href="#" data-mail="Add me to the trip list">Join the trip list</a><a class="btn" href="#plan">Plan a private trip</a></div>
+        <div class="ctas"><a class="btn solid" href="#upcoming">Upcoming expeditions</a><a class="btn" href="#plan">Plan a private trip</a></div>
       </div>
     </section>
 
@@ -97,14 +97,41 @@
       </div>
     </section>
 
-    <section class="section dark" id="where">
+
+    <section class="section dark" id="upcoming">
       <div class="wrap">
-        <div class="head"><span class="eyebrow">Where we go</span><h2>Named by region. Never by reef.</h2><p class="lede">We name regions, not dive sites. The specific reefs stay off the internet so they stay the way they are.</p></div>
-        <div class="cols-3">
-          <div class="pillar reveal"><h3>Raja Ampat, Indonesia</h3><p>The heart of the Coral Triangle, and where our latest film was shot. <em class="ph">[confirm as a trip region]</em></p></div>
-          <div class="pillar reveal"><h3><em class="ph">[Region two]</em></h3><p><em class="ph">[one line on why]</em></p></div>
-          <div class="pillar reveal"><h3><em class="ph">[Region three]</em></h3><p><em class="ph">[one line on why]</em></p></div>
+        <div class="head">
+          <span class="eyebrow">Upcoming expeditions</span>
+          <h2>Upcoming expeditions.</h2>
+          <p class="lede">Regions we're planning trips to now. Dates and final prices go to the trip list first. We name regions, never the specific reefs.</p>
         </div>
+        <div class="cols-3">
+          <div class="trip-card reveal">
+            <h3>Sea of Cortez, Mexico</h3>
+            <p>Sea lions, schooling fish and desert islands.</p>
+            <dl class="trip-meta">
+              <div><dt>Dates</dt><dd>TBD</dd></div>
+              <div><dt>Estimate</dt><dd><em class="ph">[$ per person]</em></dd></div>
+            </dl>
+          </div>
+          <div class="trip-card reveal">
+            <h3>Fiji</h3>
+            <p>Soft coral and clear Pacific water, and where some of our film was shot.</p>
+            <dl class="trip-meta">
+              <div><dt>Dates</dt><dd>TBD</dd></div>
+              <div><dt>Estimate</dt><dd><em class="ph">[$ per person]</em></dd></div>
+            </dl>
+          </div>
+          <div class="trip-card reveal">
+            <h3>Raja Ampat, Indonesia</h3>
+            <p>The heart of the Coral Triangle, and where our latest film was shot.</p>
+            <dl class="trip-meta">
+              <div><dt>Dates</dt><dd>TBD</dd></div>
+              <div><dt>Estimate</dt><dd><em class="ph">[$ per person]</em></dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="mt-l"><a class="btn solid" href="#trip-list">Get the dates first <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -150,12 +177,18 @@
 
     <section class="section tight" id="trip-list">
       <div class="wrap">
-        <div class="callout reveal">
+        <div class="callout signup-band reveal">
           <div>
             <h3>The first trips are being planned now.</h3>
-            <p>Join the list to hear about dates and destinations first, or email to start planning a private trip for your own group.</p>
+            <p>Join the list to hear about dates, final prices and open spots first.</p>
           </div>
-          <a class="btn" href="#" data-mail="Add me to the trip list">Join the trip list <span class="arrow" aria-hidden="true">→</span></a>
+          <form class="signup" data-signup novalidate>
+            <div class="signup-row">
+              <input type="email" name="email_address" autocomplete="email" placeholder="Your email" aria-label="Your email address" required>
+              <button class="btn solid" type="submit">Join the list <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+            <p class="signup-msg" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -173,14 +206,15 @@
             <li><a href="expeditions.html">Expeditions</a></li>
             <li><a href="expeditions.html#reef-code">Our reef code</a></li>
             <li><a href="faq.html">Questions</a></li>
-            <li><a href="index.html#trip-list" data-mail="Add me to the trip list">Join the trip list</a></li>
+            <li><a href="index.html#upcoming">Upcoming expeditions</a></li>
+            <li><a href="index.html#trip-list">Join the trip list</a></li>
           </ul>
         </div>
         <div>
           <h4>Learn &amp; watch</h4>
           <ul>
             <li><a href="film.html">Film</a></li>
-            <li><a href="course.html">GoPro Course</a></li>
+            <li><a href="gopro.html">GoPro tips</a></li>
             <li><a href="story.html">The Blue Flower</a></li>
           </ul>
         </div>
@@ -208,7 +242,7 @@
       <div class="modal-meta" id="modal-meta"></div>
     </div>
   </div>
-  <script src="videos.js?v=20261212"></script>
-  <script src="assets/js/site.js?v=20261212"></script>
+  <script src="videos.js?v=20261217"></script>
+  <script src="assets/js/site.js?v=20261217"></script>
 </body>
 </html>

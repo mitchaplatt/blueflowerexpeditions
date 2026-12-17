@@ -8,12 +8,12 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_URL = "https://mitchaplatt.github.io/blueflowerexpeditions/"  # switch to https://blueflowerexpeditions.com/ once the domain is live
-VERSION = "20261212"
+VERSION = "20261217"
 
 NAV = [
     ("expeditions.html", "Expeditions"),
     ("film.html", "Film"),
-    ("course.html", "GoPro Course"),
+    ("gopro.html", "GoPro Tips"),
     ("story.html", "The Blue Flower"),
     ("partners.html", "Partners"),
     ("about.html", "About"),
@@ -89,14 +89,15 @@ def foot():
             <li><a href="expeditions.html">Expeditions</a></li>
             <li><a href="expeditions.html#reef-code">Our reef code</a></li>
             <li><a href="faq.html">Questions</a></li>
-            <li><a href="index.html#trip-list" data-mail="Add me to the trip list">Join the trip list</a></li>
+            <li><a href="index.html#upcoming">Upcoming expeditions</a></li>
+            <li><a href="index.html#trip-list">Join the trip list</a></li>
           </ul>
         </div>
         <div>
           <h4>Learn &amp; watch</h4>
           <ul>
             <li><a href="film.html">Film</a></li>
-            <li><a href="course.html">GoPro Course</a></li>
+            <li><a href="gopro.html">GoPro tips</a></li>
             <li><a href="story.html">The Blue Flower</a></li>
           </ul>
         </div>
@@ -131,16 +132,78 @@ def foot():
 """
 
 
-def trip_list_band(heading="Be first to hear about the first trips.", body="The first expeditions are being planned now. The trip list hears about dates, destinations and open spots before anyone else. No newsletter noise."):
+def trip_list_band(heading="Be first to hear about the first trips.", body="The first expeditions are being planned now. The list hears about dates, destinations and open spots before anyone else. No newsletter noise."):
     return f"""
     <section class="section tight" id="trip-list">
       <div class="wrap">
-        <div class="callout reveal">
+        <div class="callout signup-band reveal">
           <div>
             <h3>{heading}</h3>
             <p>{body}</p>
           </div>
-          <a class="btn" href="#" data-mail="Add me to the trip list">Join the trip list <span class="arrow" aria-hidden="true">→</span></a>
+          <form class="signup" data-signup novalidate>
+            <div class="signup-row">
+              <input type="email" name="email_address" autocomplete="email" placeholder="Your email" aria-label="Your email address" required>
+              <button class="btn solid" type="submit">Join the list <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+            <p class="signup-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+"""
+
+
+UPCOMING = [
+    ("Sea of Cortez, Mexico", "Sea lions, schooling fish and desert islands."),
+    ("Fiji", "Soft coral and clear Pacific water, and where some of our film was shot."),
+    ("Raja Ampat, Indonesia", "The heart of the Coral Triangle, and where our latest film was shot."),
+]
+
+
+def upcoming_section(cls="section", heading="Where we're headed next."):
+    cards = "".join(f"""
+          <div class="trip-card reveal">
+            <h3>{name}</h3>
+            <p>{why}</p>
+            <dl class="trip-meta">
+              <div><dt>Dates</dt><dd>TBD</dd></div>
+              <div><dt>Estimate</dt><dd>{ph("$ per person")}</dd></div>
+            </dl>
+          </div>""" for name, why in UPCOMING)
+    return f"""
+    <section class="{cls}" id="upcoming">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Upcoming expeditions</span>
+          <h2>{heading}</h2>
+          <p class="lede">Regions we're planning trips to now. Dates and final prices go to the trip list first. We name regions, never the specific reefs.</p>
+        </div>
+        <div class="cols-3">{cards}
+        </div>
+        <p class="mt-l"><a class="btn solid" href="#trip-list">Get the dates first <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+"""
+
+
+def skool_band(cls="section paper-2"):
+    return f"""
+    <section class="{cls}" id="community">
+      <div class="wrap split">
+        <div class="reveal">
+          <span class="eyebrow">Free GoPro community</span>
+          <h2 class="mt-s">Learn to take better shots with a GoPro.</h2>
+          <p class="lede mt-m">Free tips and lessons for divers and snorkelers who shoot underwater, in our Skool group. Ask questions, share a clip, and bring home footage that looks like what you saw.</p>
+          <div class="ctas"><a class="btn solid" href="#trip-list" data-community>Join the free group <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="gopro.html">Four quick tips</a></div>
+        </div>
+        <div class="reveal">
+          <div class="cols-2">
+            <div class="tip"><span class="k">Light</span><h3>Stay shallow</h3><p>Water filters out red first. The nearer the surface, the more color reaches the lens.</p></div>
+            <div class="tip"><span class="k">Distance</span><h3>Get closer</h3><p>Every bit of water between lens and subject costs sharpness and color. Wide angle rewards getting close.</p></div>
+            <div class="tip"><span class="k">Angle</span><h3>Shoot up</h3><p>Low and angled up puts open blue water behind your subject instead of a busy reef.</p></div>
+            <div class="tip"><span class="k">Care</span><h3>Buoyancy first</h3><p>No shot is worth a fin on the coral. Good footage starts with good buoyancy.</p></div>
+          </div>
         </div>
       </div>
     </section>
@@ -158,7 +221,7 @@ PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote re
           <h1 class="mt-s">The reefs most people never get to see.</h1>
           <p class="lede tagline">Small-group trips to healthy, remote reefs, run ethically and filmed with care. We'll go where the coral is still whole, keep the group small, and leave each place the way we found it.</p>
           <div class="ctas">
-            <a class="btn solid" href="#trip-list" data-mail="Add me to the trip list">Join the trip list <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn solid" href="#trip-list">Join the trip list <span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn" href="expeditions.html">How the trips work</a>
           </div>
           <p class="hero-note"><img src="assets/img/flower.webp" alt="" width="22" height="22">First expeditions are being planned now.</p>
@@ -216,25 +279,7 @@ PAGES["index.html"] = ("Home", "Small, private expeditions to healthy, remote re
       </div>
     </section>
 
-    <section class="section paper-2">
-      <div class="wrap split">
-        <div class="reveal">
-          <span class="eyebrow">The GoPro course</span>
-          <h2 class="mt-s">Bring home footage that looks like what you saw.</h2>
-          <p class="lede mt-m">A wide-angle GoPro course and community for divers and snorkelers: color, light, getting close, the gear worth buying and the gear that isn't. In development now.</p>
-          <div class="ctas"><a class="btn solid" href="course.html">See what it covers</a><a class="btn" href="#" data-mail="GoPro course waitlist">Join the waitlist</a></div>
-        </div>
-        <div class="reveal">
-          <div class="cols-2">
-            <div class="tip"><span class="k">Light</span><h3>Stay shallow</h3><p>Water filters out red first. The nearer the surface, the more color reaches the lens.</p></div>
-            <div class="tip"><span class="k">Distance</span><h3>Get closer</h3><p>Every bit of water between lens and subject costs sharpness and color. Wide angle rewards getting close.</p></div>
-            <div class="tip"><span class="k">Angle</span><h3>Shoot up</h3><p>Low and angled up puts open blue water behind your subject instead of a busy reef.</p></div>
-            <div class="tip"><span class="k">Care</span><h3>Buoyancy first</h3><p>No shot is worth a fin on the coral. Good footage starts with good buoyancy.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+""" + upcoming_section("section paper-2") + skool_band("section") + f"""
     <section class="section">
       <div class="wrap">
         <div class="head center">
@@ -271,7 +316,7 @@ PAGES["expeditions.html"] = ("Expeditions", "Bespoke small-group trips to health
         <span class="eyebrow">Expeditions</span>
         <h1>Small groups. Healthy reefs. Planned around the water.</h1>
         <p class="lede">Blue Flower designs custom group trips for people who want to see reefs at their best, and who care about leaving them that way.</p>
-        <div class="ctas"><a class="btn solid" href="#" data-mail="Add me to the trip list">Join the trip list</a><a class="btn" href="#plan">Plan a private trip</a></div>
+        <div class="ctas"><a class="btn solid" href="#upcoming">Upcoming expeditions</a><a class="btn" href="#plan">Plan a private trip</a></div>
       </div>
     </section>
 
@@ -318,17 +363,7 @@ PAGES["expeditions.html"] = ("Expeditions", "Bespoke small-group trips to health
       </div>
     </section>
 
-    <section class="section dark" id="where">
-      <div class="wrap">
-        <div class="head"><span class="eyebrow">Where we go</span><h2>Named by region. Never by reef.</h2><p class="lede">We name regions, not dive sites. The specific reefs stay off the internet so they stay the way they are.</p></div>
-        <div class="cols-3">
-          <div class="pillar reveal"><h3>Raja Ampat, Indonesia</h3><p>The heart of the Coral Triangle, and where our latest film was shot. {ph("confirm as a trip region")}</p></div>
-          <div class="pillar reveal"><h3>{ph("Region two")}</h3><p>{ph("one line on why")}</p></div>
-          <div class="pillar reveal"><h3>{ph("Region three")}</h3><p>{ph("one line on why")}</p></div>
-        </div>
-      </div>
-    </section>
-
+""" + upcoming_section("section dark", "Upcoming expeditions.") + f"""
     <section class="section" id="reef-code">
       <div class="wrap">
         <div class="head"><span class="eyebrow">Our reef code</span><h2>How we behave in the water.</h2><p class="lede">Every guest gets this briefing before the first dive. It's short, and it isn't optional.</p></div>
@@ -368,7 +403,7 @@ PAGES["expeditions.html"] = ("Expeditions", "Bespoke small-group trips to health
         </form>
       </div>
     </section>
-""" + trip_list_band("The first trips are being planned now.", "Join the list to hear about dates and destinations first, or email to start planning a private trip for your own group."))
+""" + trip_list_band("The first trips are being planned now.", "Join the list to hear about dates, final prices and open spots first."))
 
 # ------------------------------------------------------------------ FILM
 PAGES["film.html"] = ("Film", "Wide-angle underwater film of healthy reefs by Mitch Platt.", """
@@ -400,54 +435,21 @@ PAGES["film.html"] = ("Film", "Wide-angle underwater film of healthy reefs by Mi
     </section>
 """)
 
-# ------------------------------------------------------------------ COURSE
-PAGES["course.html"] = ("GoPro Course", "A wide-angle GoPro course and community for divers and snorkelers. Color, light, getting close, and the gear worth buying.", f"""
+# ------------------------------------------------------------------ GOPRO
+PAGES["gopro.html"] = ("GoPro Tips", "Free underwater GoPro tips for divers and snorkelers, and a free Skool community for learning to shoot better footage.", f"""
     <section class="page-hero">
       <img class="fan" src="assets/img/acropora.png" alt="" aria-hidden="true">
       <div class="wrap">
-        <span class="badge">In development</span>
-        <h1>Get the best out of a GoPro underwater.</h1>
-        <p class="lede">A wide-angle video course and community for divers and snorkelers. Shoot footage that looks like what you actually saw: the color, the light, the scale of the reef.</p>
-        <div class="ctas"><a class="btn solid" href="#" data-mail="GoPro course waitlist">Join the waitlist <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="#modules">What it covers</a></div>
+        <span class="badge">Free</span>
+        <h1>Better GoPro footage, starting on your next dive.</h1>
+        <p class="lede">Most underwater footage disappoints for a few fixable reasons. The water takes the color, the camera is too far away, and the shot chases the fish instead of waiting for it. Here's where to start, and where to keep learning for free.</p>
+        <div class="ctas"><a class="btn solid" href="#trip-list" data-community>Join the free Skool group <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="#tips">Four quick tips</a></div>
       </div>
     </section>
 
     <div class="divider" aria-hidden="true"></div>
 
-    <section class="section">
-      <div class="wrap split">
-        <div>
-          <span class="eyebrow">The problem</span>
-          <h2 class="mt-s">You saw something incredible. The footage came back blue-green and shaky.</h2>
-        </div>
-        <div class="prose">
-          <p>Most underwater footage disappoints for a handful of fixable reasons. The water takes the color. The camera is too far from the subject. The settings fight the light. The shot is chasing the fish instead of waiting for it.</p>
-          <p>This course works through each of those. It's built for a GoPro because that's what most people already have on the boat, and wide angle because that's where a GoPro is strongest.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section paper-2" id="modules">
-      <div class="wrap split" style="align-items:start">
-        <div>
-          <span class="eyebrow">Planned modules</span>
-          <h2 class="mt-s">What you'll learn.</h2>
-          <p class="lede mt-m">The outline will tighten as the course is filmed.</p>
-        </div>
-        <div>
-          <div class="module reveal"><span class="n">1</span><div><h3>Light and color</h3><p>Why red disappears first, how depth and sun angle change everything, and when a filter or a light actually helps.</p></div></div>
-          <div class="module reveal"><span class="n">2</span><div><h3>Getting close</h3><p>The wide-angle habit that changes footage the most: less water between you and the subject.</p></div></div>
-          <div class="module reveal"><span class="n">3</span><div><h3>Settings that matter</h3><p>Resolution, frame rate, white balance and color profile. What to set once, and what to change by the dive.</p></div></div>
-          <div class="module reveal"><span class="n">4</span><div><h3>Steady and slow</h3><p>Buoyancy, body position and slow movement. How to hold a shot long enough to use it.</p></div></div>
-          <div class="module reveal"><span class="n">5</span><div><h3>Composition</h3><p>Shooting up into blue water, framing scale with a diver, and the shots that tell a whole dive.</p></div></div>
-          <div class="module reveal"><span class="n">6</span><div><h3>Gear worth buying</h3><p>Housings, dome ports, filters, lights and trays. What earns its place in the bag and what doesn't.</p></div></div>
-          <div class="module reveal"><span class="n">7</span><div><h3>Color and edit</h3><p>A simple edit and color workflow that brings back what the water took.</p></div></div>
-          <div class="module reveal"><span class="n">8</span><div><h3>Shooting ethically</h3><p>Never touching, chasing or crowding wildlife for a shot, and keeping fragile sites off the map.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
+    <section class="section" id="tips">
       <div class="wrap">
         <div class="head"><span class="eyebrow">Free, today</span><h2>Four things that help on your next dive.</h2></div>
         <div class="cols-4">
@@ -462,20 +464,21 @@ PAGES["course.html"] = ("GoPro Course", "A wide-angle GoPro course and community
     <section class="section dark">
       <div class="wrap split">
         <div>
-          <span class="eyebrow">The community</span>
-          <h2 class="mt-s">Learn alongside people who shoot.</h2>
-          <p class="lede mt-m">The plan: the course will live inside an online community, with lessons, footage reviews, gear questions and trip planning help.</p>
+          <span class="eyebrow">The free group</span>
+          <h2 class="mt-s">Keep learning with people who shoot.</h2>
+          <p class="lede mt-m">Our Skool group is free to join. It's where the tips, lessons and gear questions live, for divers and snorkelers on any budget.</p>
+          <div class="ctas" style="justify-content:flex-start"><a class="btn" href="#trip-list" data-community>Join the free group <span class="arrow" aria-hidden="true">→</span></a></div>
         </div>
         <ul class="code-list" style="grid-template-columns:1fr">
-          <li><strong>Lessons</strong><span>Short videos, made to watch between dives.</span></li>
-          <li><strong>Footage reviews</strong><span>Post a clip and get specific feedback on the next one.</span></li>
-          <li><strong>Gear and trip help</strong><span>Ask before you buy, and before you book.</span></li>
-          <li><strong>Membership</strong><span>{ph("price and launch date")}</span></li>
+          <li><strong>Tips and lessons</strong><span>Short and practical, made to use on the next dive.</span></li>
+          <li><strong>Settings and gear</strong><span>Ask before you buy a housing, a filter or a light.</span></li>
+          <li><strong>Shooting ethically</strong><span>Never touching, chasing or crowding wildlife for a shot.</span></li>
         </ul>
       </div>
     </section>
-    <p class="wrap legal" style="padding-top:28px">GoPro is a trademark of GoPro, Inc. This course is independent and isn't affiliated with or endorsed by GoPro.</p>
-""" + trip_list_band("Get on the course waitlist.", "Waitlist members hear first when the course and community open. " + ph("founding-member offer, if any")).replace('data-mail="Add me to the trip list">Join the trip list', 'data-mail="GoPro course waitlist">Join the waitlist'))
+    <p class="wrap legal" style="padding-top:28px">GoPro is a trademark of GoPro, Inc. Blue Flower Expeditions is independent and isn't affiliated with or endorsed by GoPro.</p>
+""" + trip_list_band())
+
 
 # ------------------------------------------------------------------ STORY
 PAGES["story.html"] = ("The Blue Flower", "Why Blue Flower Expeditions is named for Novalis's blue flower, and why our flower is baby blue eyes, one of the rare true blues in nature.", """
@@ -586,14 +589,14 @@ PAGES["about.html"] = ("About", "Mitch Platt, underwater filmmaker and founder o
         <div class="prose">
           <p>I film reefs wide-angle. {ph("Mitch: two or three lines in your own words. Where you learned to dive, the dive that changed you, what you want guests to feel.")}</p>
           <p>Blue Flower is how I'll take small groups to healthy reefs, and how I'll make sure those places stay worth visiting. That means small groups, local operators, a clear code for how we behave in the water, and never putting a fragile reef on a map.</p>
-          <p>I also teach. Plenty of people carry a GoPro on dive trips, and a lot of that footage doesn't look like what they saw. That's fixable, and the <a href="course.html">GoPro course</a> is where I'm putting what I've learned.</p>
+          <p>I also teach. Plenty of people carry a GoPro on dive trips, and a lot of that footage doesn't look like what they saw. That's fixable, and our <a href="gopro.html">free GoPro group</a> is where I share what I've learned.</p>
         </div>
         <div>
           <div class="frame"><div style="aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--paper-2)"><span class="small-caps muted">{ph("portrait photo")}</span></div></div>
           <ul class="code-list mt-m" style="grid-template-columns:1fr">
             <li><strong>Film</strong><span>Wide-angle underwater film of healthy reefs.</span></li>
             <li><strong>Expeditions</strong><span>Small-group trips, designed and hosted.</span></li>
-            <li><strong>Teaching</strong><span>The wide-angle GoPro course and community.</span></li>
+            <li><strong>Teaching</strong><span>A free GoPro community for divers and snorkelers.</span></li>
           </ul>
         </div>
       </div>
@@ -627,8 +630,8 @@ PAGES["faq.html"] = ("FAQ", "Questions about Blue Flower Expeditions trips, grou
       <div class="wrap split" style="align-items:start">
         <div class="faq">
           <h2 style="margin-bottom:20px">Trips</h2>
-          {q("When are the first trips?", "The first expeditions are being planned now. Join the <a href='#' data-mail='Add me to the trip list'>trip list</a> to hear dates and destinations first.")}
-          {q("Where do you go?", "Remote, healthy reef systems, named by region only. Our latest film is from Raja Ampat, Indonesia. " + ph("add other regions once confirmed"))}
+          {q("When are the first trips?", "The first expeditions are being planned now. See the <a href='index.html#upcoming'>upcoming expeditions</a>, and join the <a href='index.html#trip-list'>trip list</a> to hear dates first.")}
+          {q("Where do you go?", "Remote, healthy reef systems, named by region only. We're planning trips to the Sea of Cortez, Fiji and Raja Ampat now.")}
           {q("How big are the groups?", "Small. " + ph("maximum group size") + " The exact number depends on the boat and the site.")}
           {q("What does a trip cost?", ph("price range and what's included") + " Every trip is quoted in full before you commit.")}
           {q("Can you plan a private trip for my group?", "Yes. Tell us your dates, your group's experience and what you want to see, and we'll design the trip around you. <a href='#' data-mail='Private trip inquiry'>Email to start</a>.")}
@@ -639,7 +642,7 @@ PAGES["faq.html"] = ("FAQ", "Questions about Blue Flower Expeditions trips, grou
           {q("What's the reef code?", "Hands off wildlife, buoyancy before camera, small groups, local operators and no coordinates. <a href='expeditions.html#reef-code'>Read the full code</a>.")}
           <h2 style="margin:48px 0 20px">Cameras</h2>
           {q("Can I bring my own camera?", "Please do. A GoPro is ideal, and we'll help with setup before the trip and in the water.")}
-          {q("When does the GoPro course open?", "It's in development. <a href='#' data-mail='GoPro course waitlist'>Join the waitlist</a> to hear first. " + ph("launch timing"))}
+          {q("Can you help me shoot better footage?", "Yes, and it's free. Join our <a href='gopro.html'>GoPro group on Skool</a> for tips, lessons and gear questions.")}
         </div>
         <aside class="card" style="position:sticky;top:110px">
           <img src="assets/img/flower.webp" alt="" aria-hidden="true" style="width:64px;margin-bottom:16px">
@@ -672,7 +675,7 @@ def build():
             html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n  <meta name="viewport"')
             # 404 is served from any path, so use absolute paths to the site root.
             root = BASE_URL.split("github.io")[-1] if "github.io" in BASE_URL else "/"
-            for a in ('href="assets/', 'src="assets/', 'href="index.html', 'href="expeditions.html', 'href="film.html', 'href="course.html',
+            for a in ('href="assets/', 'src="assets/', 'href="index.html', 'href="expeditions.html', 'href="film.html', 'href="gopro.html',
                       'href="story.html', 'href="partners.html', 'href="about.html', 'href="faq.html', 'src="videos.js'):
                 html = html.replace(a, a.replace('="', '="' + root))
         with open(os.path.join(ROOT, file), "w") as f:

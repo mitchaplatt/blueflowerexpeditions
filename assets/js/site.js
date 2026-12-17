@@ -31,6 +31,35 @@
   all("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
 
+  // ---- Skool group links: <a data-community> ----
+  all("[data-community]").forEach((a) => { if (site.community) { a.href = site.community; a.target = "_blank"; a.rel = "noopener"; } });
+
+  // ---- email signup: posts to the Kit form in SITE.signupForm ----
+  all("[data-signup]").forEach((form) => {
+    const input = form.querySelector('input[type="email"]'), btn = form.querySelector("button"), msg = form.querySelector(".signup-msg");
+    const say = (t, bad) => { msg.textContent = t; form.classList.toggle("error", !!bad); };
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Please enter a valid email address.", true); input.focus(); return; }
+      if (!site.signupForm) {
+        window.location.href = "mailto:" + site.email + "?subject=" + encodeURIComponent("Add me to the trip list") + "&body=" + encodeURIComponent("Please add " + email + " to the trip list.");
+        return;
+      }
+      const url = "https://app.kit.com/forms/" + encodeURIComponent(site.signupForm) + "/subscriptions";
+      btn.disabled = true; say("Adding you...");
+      fetch(url, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then((r) => r.json())
+        .then((d) => {
+          if (d && (d.status === "success" || d.status === "quarantined")) {
+            form.classList.add("done"); input.value = "";
+            say("You're on the list. Check your inbox to confirm.");
+          } else { btn.disabled = false; say("That didn't go through. Please try again.", true); }
+        })
+        .catch(() => { form.action = url; form.method = "post"; form.submit(); });
+    });
+  });
+
   // ---- inquiry form: builds an email from the answers (nothing is stored) ----
   all("[data-inquiry]").forEach((form) => {
     form.addEventListener("submit", (e) => {
